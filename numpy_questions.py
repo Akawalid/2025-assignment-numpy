@@ -40,8 +40,20 @@ def max_index(X):
     i = 0
     j = 0
 
-    # TODO
+    if not isinstance(X, np.ndarray):
+        raise ValueError("Input should be a numpy array.")
+    if len(X.shape) != 2:
+        raise ValueError("Input should be a 2D numpy array.")
 
+    argmax = np.argmax(X)
+    # np.unravel_index consumes a lot of variables due to the complexity of its implementation in C as in
+    # the link:
+    # https://github.com/numpy/numpy/blob/ffd9fd28574028ab1fa323c596f9ed7eddf12da2/numpy/_core/src/multiarray/compiled_base.c#L1272-L1328
+    # Since we have only 2D array, we can simply do the following:
+    # i = argmax // X.shape[1]
+    # j = argmax % X.shape[1]
+    
+    [i, j] = np.unravel_index(argmax, X.shape)
     return i, j
 
 
@@ -64,4 +76,8 @@ def wallis_product(n_terms):
     """
     # XXX : The n_terms is an int that corresponds to the number of
     # terms in the product. For example 10000.
-    return 0.
+    w = 1.0
+    for i in range(1, n_terms + 1):
+        w *= (1.0 - 1.0 / (4.0 * i * i))
+
+    return 2.0 / w

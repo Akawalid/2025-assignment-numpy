@@ -46,13 +46,13 @@ def max_index(X):
         raise ValueError("Input should be a 2D numpy array.")
 
     argmax = np.argmax(X)
-    # np.unravel_index consumes a lot of variables due to the complexity of its implementation in C as in
-    # the link:
+    # np.unravel_index consumes a lot of variables due to the complexity of
+    # its implementation in C as in the link:
     # https://github.com/numpy/numpy/blob/ffd9fd28574028ab1fa323c596f9ed7eddf12da2/numpy/_core/src/multiarray/compiled_base.c#L1272-L1328
     # Since we have only 2D array, we can simply do the following:
     # i = argmax // X.shape[1]
     # j = argmax % X.shape[1]
-    
+
     [i, j] = np.unravel_index(argmax, X.shape)
     return i, j
 
